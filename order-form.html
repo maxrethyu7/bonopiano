@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bestellformular | BONO Piano Akustik</title>
+  <meta name="description" content="Bestellformular für die BONO Schalldämpfung für Klaviere und Flügel." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://bonopiano.com/order-form.html" />
+  <link rel="icon" href="favicon.ico">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</head>
+
+<body class="order-page">
+  <div data-component="header"></div>
+  <main class="order-layout">
+    <h1 class="header" data-i18n="orderForm.title">Bestellformular</h1>
+    <p class="order-intro" data-i18n="orderForm.intro">
+      Prüfen Sie Ihre Produktauswahl und ergänzen Sie Ihre Kontakt-, Instrumenten- und Lieferdaten.
+    </p>
+
+    <div class="order-form-notice">
+      <p data-i18n="orderForm.notice">
+        Ihre Angaben werden zur Bearbeitung an BONO Piano Akustik übermittelt. Cloudflare Turnstile schützt das Formular vor automatisierten Anfragen; Resend versendet die E-Mail.
+      </p>
+      <a href="datenschutz.html" data-i18n="orderForm.privacyLink">Datenschutzhinweise</a>
+    </div>
+
+    <div id="order-form-invalid" class="order-form-invalid" role="alert" hidden>
+      <p data-i18n="orderForm.invalidSelection">Die Produktauswahl ist ungültig. Bitte wählen Sie das Produkt erneut.</p>
+      <a href="order.html" class="order-email" data-i18n="orderForm.back">Zurück zur Produktauswahl</a>
+    </div>
+
+    <form id="order-form" class="order-card order-form-card" method="post" autocomplete="on">
+      <div class="order-selection">
+        <span data-i18n="orderForm.selectedProduct">Gewähltes Produkt:</span>
+        <strong data-order-selection-summary>—</strong>
+      </div>
+      <input type="hidden" name="productType">
+      <input type="hidden" name="productSize">
+
+      <div class="order-form-grid">
+        <div class="order-form-field">
+          <label for="order-name" data-i18n="orderForm.name">Vor- und Nachname *</label>
+          <input id="order-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="order-form-field">
+          <label for="order-email" data-i18n="orderForm.email">E-Mail-Adresse *</label>
+          <input id="order-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="order-form-field">
+          <label for="order-phone" data-i18n="orderForm.phone">Telefon (optional)</label>
+          <input id="order-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+        </div>
+        <div class="order-form-field">
+          <label for="order-brand" data-i18n="orderForm.brand">Hersteller/Marke des Instruments *</label>
+          <input id="order-brand" name="instrumentBrand" type="text" maxlength="120" required>
+        </div>
+        <div class="order-form-field">
+          <label for="order-model" data-i18n="orderForm.model">Modell des Instruments *</label>
+          <input id="order-model" name="instrumentModel" type="text" maxlength="120" required>
+        </div>
+        <div class="order-form-field">
+          <label for="order-measurement" data-i18n="orderForm.measurement">Instrumentlänge bzw. -höhe in cm *</label>
+          <input id="order-measurement" name="instrumentMeasurementCm" type="number" min="70" max="300" step="1" inputmode="numeric" required>
+          <small data-i18n="orderForm.measurementHelp">Flügel: Länge; Klavier: Höhe. Bitte in Zentimetern angeben.</small>
+        </div>
+        <div class="order-form-field order-form-field-full">
+          <label for="order-street" data-i18n="orderForm.street">Straße und Hausnummer *</label>
+          <input id="order-street" name="street" type="text" autocomplete="street-address" maxlength="180" required>
+        </div>
+        <div class="order-form-field">
+          <label for="order-postal-code" data-i18n="orderForm.postalCode">Postleitzahl *</label>
+          <input id="order-postal-code" name="postalCode" type="text" autocomplete="postal-code" maxlength="20" required>
+        </div>
+        <div class="order-form-field">
+          <label for="order-city" data-i18n="orderForm.city">Ort *</label>
+          <input id="order-city" name="city" type="text" autocomplete="address-level2" maxlength="120" required>
+        </div>
+        <div class="order-form-field order-form-field-full">
+          <label for="order-country" data-i18n="orderForm.country">Land *</label>
+          <input id="order-country" name="country" type="text" autocomplete="country-name" maxlength="80" required>
+        </div>
+        <div class="order-form-field order-form-field-full">
+          <label for="order-comment" data-i18n="orderForm.comment">Kommentar (optional)</label>
+          <textarea id="order-comment" name="comment" rows="5" maxlength="2000"></textarea>
+        </div>
+      </div>
+
+      <p class="order-form-required-note" data-i18n="orderForm.requiredNote">* Pflichtfelder</p>
+      <div id="turnstile-widget" class="order-form-turnstile"></div>
+      <label class="order-form-consent" for="order-privacy">
+        <input id="order-privacy" name="privacyAcknowledged" type="checkbox" required>
+        <span data-i18n="orderForm.privacyAcknowledgment">
+          Ich habe die Datenschutzhinweise gelesen.
+        </span>
+      </label>
+      <p id="order-form-status" class="order-form-status" role="status" aria-live="polite" data-i18n="orderForm.configError">
+        Der Formularversand ist derzeit nicht verfügbar.
+      </p>
+      <button class="order-form-submit" type="submit" disabled data-i18n="orderForm.submit">
+        Bestellung/Anfrage senden
+      </button>
+    </form>
+
+    <p class="order-form-back"><a href="order.html" data-i18n="orderForm.back">Zurück zur Produktauswahl</a></p>
+  </main>
+  <div data-component="footer"></div>
+  <script src="js/components.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/order-form.js"></script>
+  <script src="js/init.js"></script>
+</body>
+
+</html>

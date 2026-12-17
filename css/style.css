@@ -2294,6 +2294,223 @@ blockquote-artist footer {
   text-underline-offset: 0.2em;
 }
 
+.order-page .order-form-notice,
+.order-page .order-form-invalid {
+  max-width: 760px;
+  margin: 0 auto 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  color: var(--site-ink);
+  line-height: 1.6;
+}
+
+.order-page .order-form-notice p {
+  margin: 0 0 0.5rem;
+}
+
+.order-page .order-form-notice a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.order-page .order-form-card {
+  align-items: stretch;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.order-page .order-form-card[hidden] {
+  display: none;
+}
+
+.order-page .privacy-card {
+  display: block;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.order-page .privacy-card section + section {
+  margin-top: 1.5rem;
+}
+
+.order-page .privacy-card h2 {
+  margin: 0 0 0.5rem;
+  color: var(--site-ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.order-page .privacy-card p,
+.order-page .privacy-card li {
+  color: var(--site-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.order-page .privacy-card a {
+  color: var(--accent);
+}
+
+.order-page .order-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--site-line);
+  color: var(--site-muted);
+}
+
+.order-page .order-selection strong {
+  color: var(--site-ink);
+  font-size: 1.1rem;
+}
+
+.order-page .order-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.order-page .order-form-field {
+  min-width: 0;
+}
+
+.order-page .order-form-field-full {
+  grid-column: 1 / -1;
+}
+
+.order-page .order-form-field label {
+  display: block;
+  color: var(--site-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.order-page .order-form-field input,
+.order-page .order-form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.35rem 0 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--site-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--site-ink);
+  font: inherit;
+}
+
+.order-page .order-form-field input {
+  height: 2.8rem;
+}
+
+.order-page .order-form-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.order-page .order-form-field input:focus,
+.order-page .order-form-field textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.order-page .order-form-field small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--site-muted);
+  line-height: 1.45;
+}
+
+.order-page .order-form-required-note {
+  margin: 1.25rem 0;
+  color: var(--site-muted);
+  font-size: 0.9rem;
+}
+
+.order-page .order-form-turnstile {
+  min-height: 65px;
+  margin: 0 0 1rem;
+}
+
+.order-page .order-form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  color: var(--site-ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.order-page .order-form-consent input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.2rem 0 0;
+}
+
+.order-page .order-form-consent span {
+  display: block;
+}
+
+.order-page .order-form-status {
+  min-height: 1.5em;
+  margin: 1rem 0;
+  color: var(--site-muted);
+  line-height: 1.5;
+}
+
+.order-page .order-form-status.is-error {
+  color: #b3261e;
+}
+
+.order-page .order-form-status.is-success {
+  color: #237a35;
+}
+
+.order-page .order-form-submit {
+  align-self: flex-start;
+  padding: 0.8rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+}
+
+.order-page .order-form-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.order-page .order-form-back {
+  max-width: 760px;
+  margin: 1.25rem auto 0;
+  text-align: center;
+}
+
+.order-page .order-form-back a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .order-page .order-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-page .order-form-field-full {
+    grid-column: auto;
+  }
+}
+
 .order-page .order-email-address {
   align-self: center;
   margin-top: 0.45rem;
