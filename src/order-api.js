@@ -148,7 +148,7 @@ function validateOrder(payload) {
   };
 }
 
-export async function onRequestGet({ env }) {
+export async function getOrderConfiguration(env) {
   if (!hasRequiredSettings(env)) {
     return jsonResponse({ error: 'service_unavailable' }, 503);
   }
@@ -156,7 +156,7 @@ export async function onRequestGet({ env }) {
   return jsonResponse({ turnstileSiteKey: env.TURNSTILE_SITE_KEY.trim() }, 200);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function submitOrder(request, env) {
   if (request.headers.get('Origin') !== new URL(request.url).origin) {
     return jsonResponse({ error: 'invalid_origin' }, 403);
   }
