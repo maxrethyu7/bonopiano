@@ -10,32 +10,6 @@ document.addEventListener('DOMContentLoaded', function() {
         return response.text();
       })
       .then(function(markup) {
-          if (name === 'meta') {
-            var pageUrl = new URL(window.location.href);
-            pageUrl.search = '';
-            pageUrl.hash = '';
-            var values = {
-              title: placeholder.dataset.title,
-              description: placeholder.dataset.description,
-              canonical: pageUrl.href,
-              image: new URL('assets/BONO_Homepage_poster.jpg', pageUrl.origin).href
-            };
-            markup = markup.replace(/\{\{(\w+)\}\}/g, function(match, key) {
-              return values[key].replace(/[&<>"']/g, function(character) {
-                return {
-                  '&': '&amp;',
-                  '<': '&lt;',
-                  '>': '&gt;',
-                  '"': '&quot;',
-                  "'": '&#39;'
-                }[character];
-              });
-            });
-            placeholder.insertAdjacentHTML('beforebegin', markup);
-            placeholder.remove();
-            return;
-          }
-
           placeholder.innerHTML = markup;
           if (name === 'header') {
           var currentPage = window.location.pathname.split('/').pop() || 'index.html';
