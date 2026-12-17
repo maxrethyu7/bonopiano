@@ -2038,6 +2038,11 @@ blockquote-artist footer {
   line-height: 0.95;
 }
 
+.order-page .order-layout h1.header[data-i18n="orderForm.title"],
+.order-page .order-layout h1.header[data-i18n="order.title"] {
+  color: var(--accent) !important;
+}
+
 .order-page .order-intro {
   max-width: 620px;
   margin: 0 auto 2.5rem;

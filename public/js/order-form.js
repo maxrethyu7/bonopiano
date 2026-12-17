@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function() {
   var submitButton = form.querySelector('[type="submit"]');
   var status = document.getElementById('order-form-status');
   var privacyAcknowledged = document.getElementById('order-privacy');
-  var measurementField = document.getElementById('order-measurement');
   var turnstileToken = '';
   var turnstileWidgetId = null;
   var sending = false;
@@ -17,30 +16,22 @@ document.addEventListener('DOMContentLoaded', function() {
     'grand:S': {
       type: 'grand',
       size: 'S',
-      translationKey: 'orderForm.selection.grandS',
-      minLength: 155,
-      maxLength: 170
+      translationKey: 'orderForm.selection.grandS'
     },
     'grand:M': {
       type: 'grand',
       size: 'M',
-      translationKey: 'orderForm.selection.grandM',
-      minLength: 171,
-      maxLength: 183
+      translationKey: 'orderForm.selection.grandM'
     },
     'piano:one': {
       type: 'piano',
       size: 'one',
-      translationKey: 'orderForm.selection.piano',
-      minLength: 70,
-      maxLength: 200
+      translationKey: 'orderForm.selection.piano'
     },
     'custom:custom': {
       type: 'custom',
       size: 'custom',
-      translationKey: 'orderForm.selection.custom',
-      minLength: 184,
-      maxLength: 274
+      translationKey: 'orderForm.selection.custom'
     }
   };
   var params = new URLSearchParams(window.location.search);
@@ -54,8 +45,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   form.elements.namedItem('productType').value = selection.type;
   form.elements.namedItem('productSize').value = selection.size;
-  measurementField.min = selection.minLength;
-  measurementField.max = selection.maxLength;
   form.querySelector('[data-order-selection-summary]').setAttribute(
     'data-i18n',
     selection.translationKey
@@ -177,7 +166,6 @@ document.addEventListener('DOMContentLoaded', function() {
       phone: form.elements.namedItem('phone').value,
       instrumentBrand: form.elements.namedItem('instrumentBrand').value,
       instrumentModel: form.elements.namedItem('instrumentModel').value,
-      instrumentMeasurementCm: Number(measurementField.value),
       street: form.elements.namedItem('street').value,
       postalCode: form.elements.namedItem('postalCode').value,
       city: form.elements.namedItem('city').value,

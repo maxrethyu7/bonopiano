@@ -3,27 +3,19 @@ const MAX_BODY_SIZE = 12000;
 const products = {
   'grand:S': {
     label: 'Flügel / Grand piano, Größe / size S',
-    subject: 'Bestellung BONO Schalldämpfung Flügel Größe S',
-    minLength: 155,
-    maxLength: 170
+    subject: 'Bestellung BONO Schalldämpfung Flügel Größe S'
   },
   'grand:M': {
     label: 'Flügel / Grand piano, Größe / size M',
-    subject: 'Bestellung BONO Schalldämpfung Flügel Größe M',
-    minLength: 171,
-    maxLength: 183
+    subject: 'Bestellung BONO Schalldämpfung Flügel Größe M'
   },
   'piano:one': {
     label: 'Klavier / Upright piano, Einheitsgröße / one size',
-    subject: 'Bestellung BONO Schalldämpfung Klavier',
-    minLength: 70,
-    maxLength: 200
+    subject: 'Bestellung BONO Schalldämpfung Klavier'
   },
   'custom:custom': {
     label: 'Flügel / Grand piano, Sonderanfertigung / custom-made',
-    subject: 'Anfrage BONO Schalldämpfung Sonderanfertigung',
-    minLength: 184,
-    maxLength: 274
+    subject: 'Anfrage BONO Schalldämpfung Sonderanfertigung'
   }
 };
 
@@ -109,7 +101,6 @@ function validateOrder(payload) {
   const country = readText(payload.country, 80, false, false);
   const comment = readText(payload.comment, 2000, true, true);
   const turnstileToken = readText(payload.turnstileToken, 2048, false, false);
-  const measurement = Number(payload.instrumentMeasurementCm);
 
   if (
     !name ||
@@ -123,10 +114,7 @@ function validateOrder(payload) {
     !city ||
     !country ||
     comment === null ||
-    !turnstileToken ||
-    !Number.isInteger(measurement) ||
-    measurement < product.minLength ||
-    measurement > product.maxLength
+    !turnstileToken
   ) {
     return null;
   }
@@ -142,7 +130,6 @@ function validateOrder(payload) {
     city,
     country,
     comment,
-    measurement,
     product,
     turnstileToken
   };
@@ -245,7 +232,6 @@ export async function submitOrder(request, env) {
     'Produkt: ' + order.product.label,
     'Hersteller/Marke: ' + order.brand,
     'Modell: ' + order.model,
-    'Instrumentenmaß: ' + order.measurement + ' cm',
     '',
     'Kundendaten',
     'Name: ' + order.name,
